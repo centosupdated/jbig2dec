@@ -1,6 +1,6 @@
 Name:           jbig2dec
 Version:        0.14
-Release:        2%{?dist}
+Release:        4%{?dist}
 Summary:        A decoder implementation of the JBIG2 image compression format 
 
 Group:          System Environment/Libraries
@@ -8,6 +8,9 @@ License:        GPLv2
 URL:            http://jbig2dec.sourceforge.net/
 Source0:        https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs922/%{name}-%{version}.tar.gz
 BuildRequires:  libtool
+Requires:       %{name}-libs = %{version}-%{release}
+
+Patch0:         CVE-2020-12268.patch
 
 %description
 jbig2dec is a decoder implementation of the JBIG2 image compression format.
@@ -47,6 +50,7 @@ which requires the jbig2dec library.
 
 %prep
 %setup -q
+%patch0 -p1
 
 
 %build
@@ -83,6 +87,14 @@ rm -f %{buildroot}%{_libdir}/*.la
 
 
 %changelog
+* Sun Jun 28 2020 Nikola Forró <nforro@redhat.com> - 0.14-4
+- Add explicit package version requirement on jbig2dec-libs to jbig2dec
+  related: #1851057
+
+* Fri Jun 26 2020 Nikola Forró <nforro@redhat.com> - 0.14-3
+- Fix CVE-2020-12268
+  resolves: #1851057
+
 * Wed Feb 07 2018 Fedora Release Engineering <releng@fedoraproject.org> - 0.14-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
 
