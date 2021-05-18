@@ -1,12 +1,12 @@
 Name:           jbig2dec
-Version:        0.14
-Release:        4%{?dist}
+Version:        0.16
+Release:        2%{?dist}
 Summary:        A decoder implementation of the JBIG2 image compression format 
 
 Group:          System Environment/Libraries
 License:        GPLv2
 URL:            http://jbig2dec.sourceforge.net/
-Source0:        https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs922/%{name}-%{version}.tar.gz
+Source0:        https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs927/%{name}-%{version}.tar.gz
 BuildRequires:  libtool
 Requires:       %{name}-libs = %{version}-%{release}
 
@@ -87,9 +87,13 @@ rm -f %{buildroot}%{_libdir}/*.la
 
 
 %changelog
-* Tue Dec 15 2020 Owen Taylor <otaylor@redhat.com> - 0.14-4
-- Handle compressed or uncompressed manpages
-  resolves: #1907488
+* Tue Dec 15 2020 Nikola Forró <nforro@redhat.com> - 0.16-2
+- Use glob for man page
+  resolves: #1907486
+
+* Thu Oct 08 2020 Nikola Forró <nforro@redhat.com> - 0.16-1
+- Update to 0.16
+  resolves: #1886011
 
 * Sun Jun 28 2020 Nikola Forró <nforro@redhat.com> - 0.14-4
 - Add explicit package version requirement on jbig2dec-libs to jbig2dec
