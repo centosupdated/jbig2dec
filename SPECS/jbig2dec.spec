@@ -1,6 +1,6 @@
 Name:		jbig2dec
 Version:	0.19
-Release:	6%{?dist}
+Release:	7%{?dist}
 Summary:	A decoder implementation of the JBIG2 image compression format 
 License:	AGPLv3+
 URL:		http://jbig2dec.sourceforge.net/
@@ -80,6 +80,10 @@ rm -f %{buildroot}%{_libdir}/*.la
 
 
 %changelog
+* Mon Jan 30 2023 Matej Mužila <mmuzila@redhat.com> - 0.19-7
+- Rebuilt for RHEL-9.2.0
+- Resolves: #2121499
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 0.19-6
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
